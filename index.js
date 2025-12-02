@@ -1,4 +1,6 @@
-/*const allnum = [5, -5, 3, -9, 10, 55];
+/*
+   callback function
+const allnum = [5, -5, 3, -9, 10, 55];
 const clock = document.getElementById("clock");
 
 var addn = prompt("enter a number");
@@ -60,7 +62,25 @@ firstpromise().then(value => {console.log(value); return secondpromise();}).then
         console.log("you kept all your promise 😊");
     }
 ).catch(value => console.error(value));
-*/
+
+
+
+ function myfunction(){
+
+    let promise1 =  new Promise((resolve, reject) =>{
+        const val = false;
+     if(val){
+            resolve("You kept your promoise");
+        }
+        reject("you didnt keep your promise");
+    });
+return promise1;
+} 
+myfunction().then(value => {
+    console.log(value);
+}).catch(value =>{
+    console.log(value);
+});
 
 /*function drinkwater(){
     return new Promise((resolve, reject) => {
@@ -98,7 +118,7 @@ eatfood().then(value => {
     console.log("You did everything niceeee 👍");
 }).catch( value =>  console.log(value));
 
-*/
+
 let mypromise = new Promise((resolve, reject) =>{
     const val = prompt("did you keep your promise");
     if(val.toLowerCase()=== "yes"|| "true"){
@@ -128,6 +148,30 @@ mypromise.then(value => {
     setTimeout(() => {
         console.log("You kept all your promises 👍");
     }, 2000);
-}).catch(value => console.error(value));
+}).catch(value => {console.error(value); 
+console.log("why didnt u keep your promises man 💔");
+});
 
- 
+*/
+//async and await
+
+function cookfood(){
+    return new Promise((resolve, reject)=>{
+const val = false;
+if(val){
+    resolve("You cooked food");
+}
+reject("you didnt cook food");
+
+});
+}
+async function checking() {
+    try{
+    let x = await cookfood();
+    console.log(x);
+    }
+    catch(y){
+        console.log(y);
+    }
+}
+checking();
